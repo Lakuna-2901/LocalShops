@@ -102,7 +102,7 @@ public class CommandShopBuy extends Command {
                     sender.sendMessage(plugin.getResourceManager().getString(MsgType.CMD_SHP_BUY_NO_ITEM_IN_HAND));
                     return true;
                 }
-                ItemInfo item = Items.itemById(itemStack.getTypeId(), itemStack.getDurability());
+                ItemInfo item = Items.itemByStack(itemStack);
                 if (item == null) {
                     sender.sendMessage(plugin.getResourceManager().getString(MsgType.GEN_ITEM_NOT_FOUND));
                     return true;
@@ -401,7 +401,7 @@ public class CommandShopBuy extends Command {
                 //Adjust number of items slots by the number an air block can hold
                 freeSpots += item.getStackSize(); // TODO: this was changed from bundle sizes to stack sizes.
                 continue;
-            } else if (thisSlot.getType().equals(item.getType()) && thisSlot.getDurability() == item.getSubTypeId()) {
+            } else if (thisSlot.getType().equals(item.getType())) {
                 freeSpots += item.getStackSize() - thisSlot.getAmount(); // TODO: this was changed from bundle sizes to stack sizes.
             }
         }

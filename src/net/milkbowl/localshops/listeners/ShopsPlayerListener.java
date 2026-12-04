@@ -33,6 +33,7 @@ import net.milkbowl.localshops.util.GenericFunctions;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -72,7 +73,7 @@ public class ShopsPlayerListener implements Listener {
 		LocalShop shop = plugin.getShopManager().getLocalShop(eventBlockLoc);
 		//If user Right clicks a sign try to buy/sell from it.
 		if (!plugin.getPlayerData().get(playerName).isSelecting()) {
-			if (((event.getClickedBlock().getType().equals(Material.WALL_SIGN) || event.getClickedBlock().getType().equals(Material.SIGN_POST)) && event.getAction().equals(Action.LEFT_CLICK_BLOCK)) && shop != null) {
+			if ((Tag.SIGNS.isTagged(event.getClickedBlock().getType()) && event.getAction().equals(Action.LEFT_CLICK_BLOCK)) && shop != null) {
 				// Ignore consumables & send message to a player
 				if (player.getItemInHand().getType().isEdible()) {
 					event.setCancelled(true);

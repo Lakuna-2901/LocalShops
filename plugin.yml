@@ -1,9 +1,10 @@
-name: ${project.name}
-main: ${mainClass}
-version: ${project.version}-b${BUILD_NUMBER}
+name: LocalShops
+main: net.milkbowl.localshops.LocalShops
+version: 4.1.1-lakuna.1
+api-version: '1.21'
 author: Cereal, Sleaker
 depend: [Vault]
-website: ${project.url}
+website: https://github.com/MilkBowl/LocalShops
 softdepend: [MultiVerse, DimensionDoor, SimpleSkylands, Inception, WorldManager, MultiWorld, WormholeXTremeWorlds]
 description: >
              A localized shop plugin for use with Bukkit economies.

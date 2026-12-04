@@ -158,7 +158,7 @@ public abstract class Command {
 				continue;
 			}
 			ItemStack thisStack = player.getInventory().getItem(i);
-			if (thisStack.getType().equals(item.getType()) && thisStack.getDurability() == stack.getDurability()) {
+			if (thisStack.getType().equals(item.getType())) {
 				if (thisStack.getAmount() < maxStackSize) {
 					int remainder = maxStackSize - thisStack.getAmount();
 					if (remainder <= amount) {

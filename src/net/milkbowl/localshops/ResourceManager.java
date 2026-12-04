@@ -67,7 +67,7 @@ public class ResourceManager {
 
         String s = getString(key);
         for (int i = 0; i < replaceKeys.length; i++) {
-            s = s.replaceAll(replaceKeys[i], replaceValues[i].toString());
+            s = s.replace(replaceKeys[i], replaceValues[i].toString());
         }
 
         //Parse any other values leftover - ORDER IS IMPORTANT!
@@ -80,19 +80,19 @@ public class ResourceManager {
 
     // Parse Plugin Data
     private String parsePluginData(String s) {
-        s = s.replaceAll("%PLUGIN_NAME%", pdf.getName());
-        s = s.replaceAll("%PLUGIN_VERSION%", pdf.getVersion());
-        s = s.replaceAll("%PLUGIN_AUTHORS%", GenericFunctions.join(pdf.getAuthors(), ", "));
+        s = s.replace("%PLUGIN_NAME%", pdf.getName());
+        s = s.replace("%PLUGIN_VERSION%", pdf.getVersion());
+        s = s.replace("%PLUGIN_AUTHORS%", GenericFunctions.join(pdf.getAuthors(), ", "));
 
         return s;
     }
 
     // Parse Base
     private String parseBase(String s) {
-        s = s.replaceAll("%CHAT_PREFIX%", bundle.getString(MsgType.BASE_CHAT_PREFIX.getMsg()));
-        s = s.replaceAll("%BASESHOP%", bundle.getString(MsgType.BASE_SHOP.getMsg()));
-        s = s.replaceAll("%TRUE%", bundle.getString(MsgType.BASE_TRUE.getMsg()));
-        s = s.replaceAll("%FALSE%", bundle.getString(MsgType.BASE_FALSE.getMsg()));
+        s = s.replace("%CHAT_PREFIX%", bundle.getString(MsgType.BASE_CHAT_PREFIX.getMsg()));
+        s = s.replace("%BASESHOP%", bundle.getString(MsgType.BASE_SHOP.getMsg()));
+        s = s.replace("%TRUE%", bundle.getString(MsgType.BASE_TRUE.getMsg()));
+        s = s.replace("%FALSE%", bundle.getString(MsgType.BASE_FALSE.getMsg()));
 
         return s;
     }

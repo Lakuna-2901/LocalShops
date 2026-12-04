@@ -24,6 +24,7 @@ import net.milkbowl.localshops.exceptions.TypeNotFoundException;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 
@@ -131,7 +132,7 @@ public class ShopSign {
         }
 
         world.loadChunk(world.getChunkAt(getLoc()));
-        if (world.getBlockAt(getLoc()).getType() == Material.WALL_SIGN || world.getBlockAt(getLoc()).getType() == Material.SIGN_POST) {
+        if (Tag.SIGNS.isTagged(world.getBlockAt(getLoc()).getType())) {
             return true;
         } else {
             return false;

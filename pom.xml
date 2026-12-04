@@ -2,21 +2,18 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Project information -->
     <groupId>net.milkbowl.localshops</groupId>
     <artifactId>LocalShops</artifactId>
-    <version>4.1.1</version>
+    <version>4.1.1-lakuna.1</version>
     <name>LocalShops</name>
-    <url>http://dev.bukkit.org/server-mods/localshops/</url>
-    <description></description>
+    <url>https://github.com/MilkBowl/LocalShops</url>
+    <description>A localized shop plugin for use with Bukkit economies.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <bukkitVersion>1.9-R0.1-SNAPSHOT</bukkitVersion>
-        <mainClass>net.milkbowl.localshops.LocalShops</mainClass>
+        <maven.compiler.release>21</maven.compiler.release>
     </properties>
 
-    <!-- Organization -->
     <organization>
         <name>MilkBowl</name>
         <url>https://github.com/MilkBowl/LocalShops</url>
@@ -24,8 +21,8 @@
 
     <scm>
         <url>https://github.com/MilkBowl/LocalShops</url>
-        <connection>scm:git:git://github.com:MilkBowl/LocalShops.git</connection>
-        <developerConnection>scm:git:git@github.com:MilkBowl/LocalShops.git</developerConnection>
+        <connection>scm:git:git://github.com/MilkBowl/LocalShops.git</connection>
+        <developerConnection>scm:git:git@github.com/MilkBowl/LocalShops.git</developerConnection>
     </scm>
 
     <issueManagement>
@@ -34,36 +31,38 @@
     </issueManagement>
 
     <repositories>
-		<repository>
-			<id>spigot-repo</id>
-			<url>https://hub.spigotmc.org/nexus/content/repositories/public</url>
-		</repository>
         <repository>
-            <id>Vault-repo</id>
-            <url>http://nexus.theyeticave.net/content/repositories/pub_releases/</url>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
         </repository>
     </repositories>
 
     <dependencies>
         <dependency>
-            <groupId>org.bukkit</groupId>
-            <artifactId>bukkit</artifactId>
-            <version>${bukkitVersion}</version>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>1.21.1-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>net.milkbowl.vault</groupId>
-            <artifactId>Vault</artifactId>
-            <version>1.2.32</version>
+            <groupId>com.github.MilkBowl</groupId>
+            <artifactId>VaultAPI</artifactId>
+            <version>1.7.1</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
     <build>
-        <defaultGoal>clean install</defaultGoal>
+        <defaultGoal>clean package</defaultGoal>
         <sourceDirectory>src/</sourceDirectory>
         <resources>
             <resource>
                 <directory>${project.basedir}</directory>
-                <filtering>true</filtering>
+                <filtering>false</filtering>
                 <includes>
                     <include>plugin.yml</include>
                     <include>props/*</include>
@@ -74,43 +73,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>2.0.2</version>
-                <configuration>
-                	<compilerVersion>1.8</compilerVersion>
-                    <source>1.6</source>
-                    <target>1.6</target>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>2.8</version>
-                <executions>
-                    <execution>
-                        <id>install-javadocs</id>
-                        <goals>
-                            <goal>javadoc</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <outputDirectory>/var/www/javadoc</outputDirectory>
-                    <reportOutputDirectory>/var/www/javadoc</reportOutputDirectory>
-                    <destDir>localshops</destDir>
-                    <show>public</show>
-                    <windowtitle>LocalShops</windowtitle>
-                    <verbose>false</verbose>
-                    <author>true</author>
-                    <version>true</version>
-                    <linksource>true</linksource>
-                    <links>
-                        <link>http://java.sun.com/j2se/1.5.0/docs/api/</link>
-                        <link>http://jd.bukkit.org/apidocs/</link>
-                    </links>
-                    <bottom>
-                        <![CDATA[<b>MilkBukkit, 2011</b>]]>
-                    </bottom>
-                </configuration>
+                <version>3.13.0</version>
             </plugin>
         </plugins>
     </build>

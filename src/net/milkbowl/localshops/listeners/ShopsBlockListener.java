@@ -35,6 +35,7 @@ import net.milkbowl.vault.item.Items;
 
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
@@ -134,7 +135,7 @@ public class ShopsBlockListener implements Listener {
         }
 
         // Cancel any block place that is targetted at a sign while in a shop
-        if (event.getBlockAgainst().getType() == Material.SIGN || event.getBlockAgainst().getType() == Material.SIGN_POST) {
+        if (Tag.SIGNS.isTagged(event.getBlockAgainst().getType())) {
             event.setCancelled(true);
             return;
         }
@@ -145,7 +146,7 @@ public class ShopsBlockListener implements Listener {
         Block block = event.getBlock();
 
         // If not a sign ignore event.
-        if ((!block.getType().equals(Material.SIGN_POST) && !block.getType().equals(Material.WALL_SIGN))) {
+        if ((!Tag.SIGNS.isTagged(block.getType()))) {
             return;
         }
 
@@ -163,7 +164,7 @@ public class ShopsBlockListener implements Listener {
 
         //Lets detect if this block is a sign, or if it has a sign attached to it.
         List<Block> blockList = new ArrayList<Block>();
-        if (block.getType().equals(Material.SIGN_POST) || block.getType().equals(Material.WALL_SIGN)) {
+        if (Tag.SIGNS.isTagged(block.getType())) {
             blockList.add(block);
         } else {
             blockList.addAll(findWallSigns(block));
@@ -192,9 +193,9 @@ public class ShopsBlockListener implements Listener {
     private List<Block> findWallSigns(Block block) {
         List<Block> foundSigns = new ArrayList<Block>(6);
         for (BlockFace face : BlockFace.values()) {
-            if (block.getRelative(face).getType().equals(Material.WALL_SIGN)) {
+            if (Tag.WALL_SIGNS.isTagged(block.getRelative(face).getType())) {
                 foundSigns.add(block.getRelative(face));
-            } else if (block.getRelative(face).getType().equals(Material.SIGN_POST)) {
+            } else if (Tag.STANDING_SIGNS.isTagged(block.getRelative(face).getType())) {
                 foundSigns.add(block.getRelative(face));
             }
         }
